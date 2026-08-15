@@ -1,0 +1,10 @@
+# Runtime Dependencies for ConvNeXt-Small Production FastAPI Inference Service
+fastapi>=0.115.0
+uvicorn>=0.30.0
+pydantic>=2.7.0
+python-multipart>=0.0.9
+Pillow>=10.0.0
+PyYAML>=6.0.0
+torch>=2.0.0
+torchvision>=0.15.0
+numpy>=1.24.0

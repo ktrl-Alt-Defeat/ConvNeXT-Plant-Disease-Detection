@@ -1,0 +1,101 @@
+experiment:
+  name: convnext_small_38class
+  model_name: convnext_small
+  seed: 42
+data:
+  train_dir: data/train
+  val_dir: data/val
+  test_dir: data/test
+  num_classes: 38
+  image_size: 224
+  channels: 3
+  num_workers: 4
+  pin_memory: true
+model:
+  name: convnext_small
+  num_classes: 38
+  pretrained: true
+  drop_path_rate: 0.0
+training:
+  epochs: 20
+  batch_size: 32
+  seed: 42
+optimizer:
+  name: adamw
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+warmup:
+  enabled: true
+  epochs: 5
+  start_factor: 0.1
+scheduler:
+  name: cosine
+  min_lr: 1.0e-06
+loss:
+  strategy: weighted_cross_entropy
+  label_smoothing: 0.1
+  cross_entropy:
+    label_smoothing: 0.1
+  weighted_cross_entropy:
+    enabled: true
+    weight_method: effective_number
+    beta: 0.9999
+  focal:
+    enabled: true
+    gamma: 2.0
+    alpha: null
+sampling:
+  strategy: balanced
+  balanced:
+    enabled: true
+    replacement: true
+  options:
+    standard: true
+    balanced: true
+mixed_precision:
+  enabled: true
+gradient:
+  clipping:
+    enabled: true
+    max_norm: 1.0
+early_stopping:
+  enabled: true
+  monitor: val_loss
+  patience: 7
+  mode: min
+  min_delta: 0.0
+checkpoint:
+  save_best: true
+  save_last: true
+  atomic_save: true
+  directory: checkpoints/convnext_small
+logging:
+  metrics_csv: logs/convnext_small/metrics.csv
+  training_log: logs/convnext_small/training.log
+monitoring:
+  track:
+  - train_loss
+  - train_accuracy
+  - val_loss
+  - val_accuracy
+  - val_macro_precision
+  - val_macro_recall
+  - val_macro_f1
+  - learning_rate
+  - gpu_memory_allocated
+  - gpu_memory_reserved
+  - epoch_time
+tracking:
+  backend: local
+  wandb:
+    enabled: false
+  mlflow:
+    enabled: false
+outputs:
+  checkpoint_dir: checkpoints/convnext_small
+  log_dir: logs/convnext_small
+  results_dir: results/convnext_small
+  experiment_dir: experiments/convnext_small
+reproducibility:
+  seed: 42
+  deterministic: true

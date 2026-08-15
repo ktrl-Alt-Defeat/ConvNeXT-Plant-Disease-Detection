@@ -1,0 +1,198 @@
+# ============================================================
+# CONVNEXT-SMALL — 38-CLASS PRETRAINED EXPERIMENT CONFIGURATION
+# ============================================================
+
+experiment:
+  name: "convnext_small_pretrained"
+  model_name: "convnext_small"
+  seed: 42
+
+# ============================================================
+# DATA
+# ============================================================
+
+data:
+  train_dir: "data/train"
+  val_dir: "data/val"
+  test_dir: "data/test"
+
+  num_classes: 38
+
+  image_size: 224
+  channels: 3
+
+  num_workers: 4
+  pin_memory: true
+
+# ============================================================
+# MODEL
+# ============================================================
+
+model:
+  name: "convnext_small"
+  num_classes: 38
+  pretrained: true
+  drop_path_rate: 0.0
+
+# ============================================================
+# TRAINING
+# ============================================================
+
+training:
+  epochs: 20
+  batch_size: 32
+  seed: 42
+
+# ============================================================
+# OPTIMIZER
+# ============================================================
+
+optimizer:
+  name: "adamw"
+  learning_rate: 0.0003
+  weight_decay: 0.0001
+
+# ============================================================
+# LEARNING-RATE WARMUP
+# ============================================================
+
+warmup:
+  enabled: true
+  epochs: 5
+  start_factor: 0.1
+
+# ============================================================
+# LEARNING-RATE SCHEDULER
+# ============================================================
+
+scheduler:
+  name: "cosine"
+  min_lr: 0.000001
+
+# ============================================================
+# LOSS
+# ============================================================
+
+loss:
+  strategy: "weighted_cross_entropy"
+  label_smoothing: 0.1
+
+  cross_entropy:
+    label_smoothing: 0.1
+
+  weighted_cross_entropy:
+    enabled: true
+    weight_method: "effective_number"
+    beta: 0.9999
+
+  focal:
+    enabled: true
+    gamma: 2.0
+    alpha: null
+
+# ============================================================
+# CLASS-IMBALANCE SAMPLING
+# ============================================================
+
+sampling:
+  strategy: "balanced"
+
+  balanced:
+    enabled: true
+    replacement: true
+
+  options:
+    standard: true
+    balanced: true
+
+# ============================================================
+# MIXED PRECISION
+# ============================================================
+
+mixed_precision:
+  enabled: true
+
+# ============================================================
+# GRADIENT CLIPPING
+# ============================================================
+
+gradient:
+  clipping:
+    enabled: true
+    max_norm: 1.0
+
+# ============================================================
+# EARLY STOPPING
+# ============================================================
+
+early_stopping:
+  enabled: true
+  monitor: "val_loss"
+  patience: 7
+  mode: "min"
+  min_delta: 0.0
+
+# ============================================================
+# CHECKPOINTING
+# ============================================================
+
+checkpoint:
+  save_best: true
+  save_last: true
+  atomic_save: true
+  directory: "checkpoints/convnext_small_pretrained"
+
+# ============================================================
+# LOGGING
+# ============================================================
+
+logging:
+  metrics_csv: "logs/convnext_small_pretrained/metrics.csv"
+  training_log: "logs/convnext_small_pretrained/training.log"
+
+# ============================================================
+# TRAINING MONITORING
+# ============================================================
+
+monitoring:
+  track:
+    - train_loss
+    - train_accuracy
+    - val_loss
+    - val_accuracy
+    - val_macro_precision
+    - val_macro_recall
+    - val_macro_f1
+    - learning_rate
+    - gpu_memory_allocated
+    - gpu_memory_reserved
+    - epoch_time
+
+# ============================================================
+# EXPERIMENT TRACKING
+# ============================================================
+
+tracking:
+  backend: "local"
+  wandb:
+    enabled: false
+  mlflow:
+    enabled: false
+
+# ============================================================
+# OUTPUT DIRECTORIES
+# ============================================================
+
+outputs:
+  checkpoint_dir: "checkpoints/convnext_small_pretrained"
+  log_dir: "logs/convnext_small_pretrained"
+  results_dir: "results/convnext_small_pretrained"
+  experiment_dir: "experiments/convnext_small_pretrained"
+
+# ============================================================
+# REPRODUCIBILITY
+# ============================================================
+
+reproducibility:
+  seed: 42
+  deterministic: true
